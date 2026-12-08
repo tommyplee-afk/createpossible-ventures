@@ -238,12 +238,19 @@
 
   .teamlabel{ font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); margin:44px 0 20px; display:flex; align-items:baseline; gap:12px; }
   .teamlabel span{ color:var(--muted); font-weight:600; letter-spacing:0; text-transform:none; font-size:14px; }
-  .agents{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
-  .agent{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px; transition:transform .18s ease, box-shadow .2s ease; }
-  .agent:hover{ transform:translateY(-4px); box-shadow:0 16px 34px rgba(16,21,43,0.10); }
-  .agent .av{ width:100%; aspect-ratio:1/1; border-radius:7px; overflow:hidden; background:#eceae4; }
-  .agent .av img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
-  .agent:hover .av img{ transform:scale(1.05); }
+  .agents{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; perspective:1100px; }
+  .agent{ position:relative; background:linear-gradient(150deg, var(--c1,#f4f3ee), var(--c2,#e7e6e0)); border:1px solid rgba(23,27,32,0.08); border-radius:12px; padding:15px; transform-style:preserve-3d; transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease; box-shadow:0 1px 2px rgba(16,21,43,0.05), 0 12px 24px -14px rgba(16,21,43,0.22); will-change:transform; }
+  .agent::before{ content:""; position:absolute; inset:0; border-radius:12px; pointer-events:none; background:linear-gradient(158deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 44%); z-index:0; }
+  .agent:hover{ box-shadow:0 2px 6px rgba(16,21,43,0.08), 0 30px 54px -18px var(--glow,rgba(16,21,43,0.3)); border-color:rgba(23,27,32,0.14); }
+  .agent .av, .agent .arow, .agent .arole, .agent .aq{ position:relative; z-index:1; }
+  .agent .av{ width:100%; aspect-ratio:1/1; border-radius:8px; overflow:hidden; background:#eceae4; box-shadow:0 8px 18px -10px rgba(16,21,43,0.35); transition:transform .25s ease; }
+  .agent:hover .av{ transform:translateZ(40px) scale(1.02); }
+  .agent .av img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+  .agent:hover .av img{ transform:scale(1.06); }
+  .agent .arow, .agent .arole, .agent .aq{ transition:transform .25s ease; }
+  .agent:hover .arow{ transform:translateZ(26px); }
+  .agent:hover .arole{ transform:translateZ(20px); }
+  .agent:hover .aq{ transform:translateZ(14px); }
   .agent .arow{ display:flex; align-items:center; justify-content:space-between; margin:13px 0 2px; }
   .agent h4{ font-size:17px; font-weight:800; letter-spacing:-0.01em; margin:0; }
   .agent .atype{ font-size:9.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; padding:3px 8px; border-radius:4px; }
@@ -421,13 +428,7 @@
         </div>
       </div>
       <div class="mini reveal">
-        <div class="ph" style="background:linear-gradient(135deg,#1f2b47,#3a5a86);">
-          <svg viewBox="0 0 120 120" width="80" height="80" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <g stroke-width="5"><path d="M26 50 V70"/><path d="M38 38 V82"/><path d="M50 56 V64"/><path d="M62 34 V86"/></g>
-            <path d="M72 52 l7 8 -7 8" stroke-width="4"/>
-            <g stroke-width="4"><path d="M88 48 H106"/><path d="M88 58 H102"/><path d="M88 68 H106"/><path d="M88 78 H96"/></g>
-          </svg>
-        </div>
+        <img class="thumb" src="luke-logo.webp" alt="Luke logo" loading="lazy" decoding="async" style="object-fit:contain; background:#ffffff; padding:18px;">
         <div class="mb">
           <h4>Luke</h4>
           <div class="mrole">Venture · In development</div>
@@ -569,29 +570,29 @@
 
     <p class="teamlabel reveal">Build Team <span>· tools and code</span></p>
     <div class="agents">
-      <div class="agent reveal"><div class="av"><img src="team/kate.jpg" alt="Kate, Prompt Specialist" loading="lazy" decoding="async"></div><div class="arow"><h4>Kate</h4><span class="atype spec">Specialist</span></div><div class="arole">Prompt Specialist</div><p class="aq">“Say it again, but better.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/tim.jpg" alt="Tim, Debugger" loading="lazy" decoding="async"></div><div class="arow"><h4>Tim</h4><span class="atype spec">Specialist</span></div><div class="arole">Debugger</div><p class="aq">“The stack trace never lies.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/joe.jpg" alt="Joe, Code Reviewer" loading="lazy" decoding="async"></div><div class="arow"><h4>Joe</h4><span class="atype spec">Specialist</span></div><div class="arole">Code Reviewer</div><p class="aq">“I saw that.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/jake.jpg" alt="Jake, Reverse Engineering Specialist" loading="lazy" decoding="async"></div><div class="arow"><h4>Jake</h4><span class="atype spec">Specialist</span></div><div class="arole">Reverse Engineering</div><p class="aq">“Take it apart, then build it better.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/murray.jpg" alt="Murray, R&amp;D Lead" loading="lazy" decoding="async"></div><div class="arow"><h4>Murray</h4><span class="atype spec">Specialist</span></div><div class="arole">R&amp;D Lead</div><p class="aq">“What is the smallest test?”</p></div>
+      <div class="agent reveal" style="--c1:#eaf0ff;--c2:#d7e3ff;--glow:rgba(21,85,214,0.26)"><div class="av"><img src="team/kate.jpg" alt="Kate, Prompt Specialist" loading="lazy" decoding="async"></div><div class="arow"><h4>Kate</h4><span class="atype spec">Specialist</span></div><div class="arole">Prompt Specialist</div><p class="aq">“Say it again, but better.”</p></div>
+      <div class="agent reveal" style="--c1:#e5f3f4;--c2:#d0e8ea;--glow:rgba(13,148,163,0.24)"><div class="av"><img src="team/tim.jpg" alt="Tim, Debugger" loading="lazy" decoding="async"></div><div class="arow"><h4>Tim</h4><span class="atype spec">Specialist</span></div><div class="arole">Debugger</div><p class="aq">“The stack trace never lies.”</p></div>
+      <div class="agent reveal" style="--c1:#ecebfe;--c2:#dad7fb;--glow:rgba(79,70,229,0.24)"><div class="av"><img src="team/joe.jpg" alt="Joe, Code Reviewer" loading="lazy" decoding="async"></div><div class="arow"><h4>Joe</h4><span class="atype spec">Specialist</span></div><div class="arole">Code Reviewer</div><p class="aq">“I saw that.”</p></div>
+      <div class="agent reveal" style="--c1:#eef1f5;--c2:#dde3ec;--glow:rgba(71,85,105,0.22)"><div class="av"><img src="team/jake.jpg" alt="Jake, Reverse Engineering Specialist" loading="lazy" decoding="async"></div><div class="arow"><h4>Jake</h4><span class="atype spec">Specialist</span></div><div class="arole">Reverse Engineering</div><p class="aq">“Take it apart, then build it better.”</p></div>
+      <div class="agent reveal" style="--c1:#e6f4ec;--c2:#d1ebdb;--glow:rgba(16,138,96,0.24)"><div class="av"><img src="team/murray.jpg" alt="Murray, R&amp;D Lead" loading="lazy" decoding="async"></div><div class="arow"><h4>Murray</h4><span class="atype spec">Specialist</span></div><div class="arole">R&amp;D Lead</div><p class="aq">“What is the smallest test?”</p></div>
     </div>
 
     <p class="teamlabel reveal">Ministry Team <span>· Scripture and formation</span></p>
     <div class="agents">
-      <div class="agent reveal"><div class="av"><img src="team/wayne.jpg" alt="Wayne, Bible and Theology" loading="lazy" decoding="async"></div><div class="arow"><h4>Wayne</h4><span class="atype spec">Specialist</span></div><div class="arole">Bible &amp; Theology</div><p class="aq">“Rooted deeply in Scripture.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/tk.jpg" alt="TK, Pastor and Pulpit" loading="lazy" decoding="async"></div><div class="arow"><h4>TK</h4><span class="atype spec">Specialist</span></div><div class="arole">Pastor &amp; Pulpit</div><p class="aq">“Truth with grace and clarity.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/andy.jpg" alt="Andy, Mission and Application" loading="lazy" decoding="async"></div><div class="arow"><h4>Andy</h4><span class="atype spec">Specialist</span></div><div class="arole">Mission &amp; Application</div><p class="aq">“From insight to real engagement.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/pete.jpg" alt="Pete, Inner Life and Formation" loading="lazy" decoding="async"></div><div class="arow"><h4>Pete</h4><span class="atype spec">Specialist</span></div><div class="arole">Inner Life &amp; Formation</div><p class="aq">“Form the heart before the hands.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/ken.jpg" alt="Ken, Historical Context" loading="lazy" decoding="async"></div><div class="arow"><h4>Ken</h4><span class="atype spec">Specialist</span></div><div class="arole">Historical Context</div><p class="aq">“The past unlocks the present.”</p></div>
+      <div class="agent reveal" style="--c1:#fbf1d9;--c2:#f4e3bd;--glow:rgba(191,145,33,0.26)"><div class="av"><img src="team/wayne.jpg" alt="Wayne, Bible and Theology" loading="lazy" decoding="async"></div><div class="arow"><h4>Wayne</h4><span class="atype spec">Specialist</span></div><div class="arole">Bible &amp; Theology</div><p class="aq">“Rooted deeply in Scripture.”</p></div>
+      <div class="agent reveal" style="--c1:#fdeede;--c2:#f9ddc4;--glow:rgba(214,120,38,0.24)"><div class="av"><img src="team/tk.jpg" alt="TK, Pastor and Pulpit" loading="lazy" decoding="async"></div><div class="arow"><h4>TK</h4><span class="atype spec">Specialist</span></div><div class="arole">Pastor &amp; Pulpit</div><p class="aq">“Truth with grace and clarity.”</p></div>
+      <div class="agent reveal" style="--c1:#eef3e2;--c2:#e0ecc9;--glow:rgba(106,135,53,0.24)"><div class="av"><img src="team/andy.jpg" alt="Andy, Mission and Application" loading="lazy" decoding="async"></div><div class="arow"><h4>Andy</h4><span class="atype spec">Specialist</span></div><div class="arole">Mission &amp; Application</div><p class="aq">“From insight to real engagement.”</p></div>
+      <div class="agent reveal" style="--c1:#fceee9;--c2:#f8ddd3;--glow:rgba(201,99,74,0.22)"><div class="av"><img src="team/pete.jpg" alt="Pete, Inner Life and Formation" loading="lazy" decoding="async"></div><div class="arow"><h4>Pete</h4><span class="atype spec">Specialist</span></div><div class="arole">Inner Life &amp; Formation</div><p class="aq">“Form the heart before the hands.”</p></div>
+      <div class="agent reveal" style="--c1:#f4efe5;--c2:#e8dfcd;--glow:rgba(146,120,80,0.22)"><div class="av"><img src="team/ken.jpg" alt="Ken, Historical Context" loading="lazy" decoding="async"></div><div class="arow"><h4>Ken</h4><span class="atype spec">Specialist</span></div><div class="arole">Historical Context</div><p class="aq">“The past unlocks the present.”</p></div>
     </div>
 
     <p class="teamlabel reveal">Creative Team <span>· writing, design, and delivery</span></p>
     <div class="agents">
-      <div class="agent reveal"><div class="av"><img src="team/walt.jpg" alt="Walt, Design Director" loading="lazy" decoding="async"></div><div class="arow"><h4>Walt</h4><span class="atype dir">Director</span></div><div class="arole">Design Director</div><p class="aq">“Make them feel it.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/warner.jpg" alt="Warner, Brand Director" loading="lazy" decoding="async"></div><div class="arow"><h4>Warner</h4><span class="atype dir">Director</span></div><div class="arole">Brand Director</div><p class="aq">“If it is not bold, it is not done.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/sam.jpg" alt="Sam, Writer" loading="lazy" decoding="async"></div><div class="arow"><h4>Sam</h4><span class="atype spec">Specialist</span></div><div class="arole">Writer</div><p class="aq">“Your voice, on paper.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/kimberly.jpg" alt="Kimberly, Fact Checker" loading="lazy" decoding="async"></div><div class="arow"><h4>Kimberly</h4><span class="atype spec">Specialist</span></div><div class="arole">Fact Checker</div><p class="aq">“Two sources or it did not happen.”</p></div>
-      <div class="agent reveal"><div class="av"><img src="team/roosevelt.jpg" alt="Roosevelt, Handoff Packager" loading="lazy" decoding="async"></div><div class="arow"><h4>Roosevelt</h4><span class="atype spec">Specialist</span></div><div class="arole">Handoff Packager</div><p class="aq">“Nothing leaves my desk half packed.”</p></div>
+      <div class="agent reveal" style="--c1:#f1ebfc;--c2:#e4d6f7;--glow:rgba(124,58,237,0.24)"><div class="av"><img src="team/walt.jpg" alt="Walt, Design Director" loading="lazy" decoding="async"></div><div class="arow"><h4>Walt</h4><span class="atype dir">Director</span></div><div class="arole">Design Director</div><p class="aq">“Make them feel it.”</p></div>
+      <div class="agent reveal" style="--c1:#fdecec;--c2:#f8d4d4;--glow:rgba(220,60,60,0.24)"><div class="av"><img src="team/warner.jpg" alt="Warner, Brand Director" loading="lazy" decoding="async"></div><div class="arow"><h4>Warner</h4><span class="atype dir">Director</span></div><div class="arole">Brand Director</div><p class="aq">“If it is not bold, it is not done.”</p></div>
+      <div class="agent reveal" style="--c1:#e9f1fb;--c2:#d6e6f7;--glow:rgba(37,110,205,0.24)"><div class="av"><img src="team/sam.jpg" alt="Sam, Writer" loading="lazy" decoding="async"></div><div class="arow"><h4>Sam</h4><span class="atype spec">Specialist</span></div><div class="arole">Writer</div><p class="aq">“Your voice, on paper.”</p></div>
+      <div class="agent reveal" style="--c1:#e8f4ed;--c2:#d4ecdd;--glow:rgba(22,150,100,0.22)"><div class="av"><img src="team/kimberly.jpg" alt="Kimberly, Fact Checker" loading="lazy" decoding="async"></div><div class="arow"><h4>Kimberly</h4><span class="atype spec">Specialist</span></div><div class="arole">Fact Checker</div><p class="aq">“Two sources or it did not happen.”</p></div>
+      <div class="agent reveal" style="--c1:#ecedfc;--c2:#dbdef8;--glow:rgba(90,100,230,0.24)"><div class="av"><img src="team/roosevelt.jpg" alt="Roosevelt, Handoff Packager" loading="lazy" decoding="async"></div><div class="arow"><h4>Roosevelt</h4><span class="atype spec">Specialist</span></div><div class="arole">Handoff Packager</div><p class="aq">“Nothing leaves my desk half packed.”</p></div>
     </div>
   </div>
 </section>
@@ -647,6 +648,27 @@
       entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+<script>
+  /* 3D cursor tilt on the agent cards */
+  (function(){
+    var mq = window.matchMedia;
+    if (mq && (mq('(prefers-reduced-motion: reduce)').matches || mq('(hover: none)').matches)) return;
+    var cards = document.querySelectorAll('.agent');
+    cards.forEach(function(card){
+      var r = null;
+      card.addEventListener('mouseenter', function(){ r = card.getBoundingClientRect(); });
+      card.addEventListener('mousemove', function(e){
+        if (!r) r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        var rx = (-py * 7).toFixed(2);
+        var ry = (px * 9).toFixed(2);
+        card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
+      });
+      card.addEventListener('mouseleave', function(){ r = null; card.style.transform = ''; });
+    });
   })();
 </script>
 </body>
