@@ -284,6 +284,13 @@
 
   .teamlabel{ font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); margin:44px 0 20px; display:flex; align-items:baseline; gap:12px; }
   .teamlabel span{ color:var(--muted); font-weight:600; letter-spacing:0; text-transform:none; font-size:14px; }
+  /* Team group — the umbrella over a set of teams (Claude Code vs Muse) */
+  .teamgroup{ margin:52px 0 10px; padding-top:30px; border-top:2px solid var(--line); }
+  .teamgroup .gk{ font-size:12px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--accentd); }
+  .teamgroup h3{ font-size:clamp(23px,3vw,31px); font-weight:800; letter-spacing:-0.025em; line-height:1.05; margin:9px 0 10px; }
+  .teamgroup p{ font-size:15.5px; color:var(--muted); margin:0; max-width:62ch; line-height:1.5; }
+  .teamgroup .tool{ display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink); background:var(--white); border:1px solid var(--line); border-radius:999px; padding:6px 13px; margin-left:12px; vertical-align:middle; }
+  .teamgroup .tool .d{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
   .agents{ display:grid; grid-template-columns:repeat(5,1fr); gap:22px; perspective:1100px; }
   .agent{ position:relative; background:linear-gradient(150deg, var(--c1,#f4f3ee), var(--c2,#e7e6e0)); border:1px solid rgba(23,27,32,0.08); border-radius:12px; padding:15px; transform-style:preserve-3d; transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease; box-shadow:0 1px 2px rgba(16,21,43,0.05), 0 12px 24px -14px rgba(16,21,43,0.22); will-change:transform; }
   .agent::before{ content:""; position:absolute; inset:0; border-radius:12px; pointer-events:none; background:linear-gradient(158deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 44%); z-index:0; }
@@ -660,8 +667,14 @@
 
     <p class="subeyebrow reveal" style="margin-top:8px;">AI-enabled execution</p>
     <h2 class="subtitle reveal" style="margin-bottom:8px;">A team of 27 AI specialists.</h2>
-    <p class="reveal" style="color:var(--muted); font-size:16px; max-width:640px; margin:0 0 28px;">Built and led by Tommy Lee, these are AI subagents, not people. Specialists take one sharp job and start fresh every time. Directors lead an area and keep the context.</p>
+    <p class="reveal" style="color:var(--muted); font-size:16px; max-width:640px; margin:0 0 16px;">Built and led by Tommy Lee, these are AI subagents, not people. Specialists take one sharp job and start fresh every time. Directors lead an area and keep the context.</p>
+    <p class="reveal" style="color:var(--muted); font-size:16px; max-width:660px; margin:0 0 20px;">They work in two places, on purpose. The Coding Team works inside <strong style="color:var(--ink);">Claude Code</strong> and runs every software project, where the test is simple: does it work. The Muse Team works beside Tommy in <strong style="color:var(--ink);">Muse</strong>, on the writing, teaching, design, and strategy that carry his voice, where the test is whether it still sounds like him. Code can move fast on its own. Tommy's voice cannot, so that team stays close to him and nothing ships until he signs off.</p>
 
+    <div class="teamgroup reveal">
+      <div class="gk">Claude Code</div>
+      <h3>The Coding Team <span class="tool"><span class="d"></span>in Claude Code</span></h3>
+      <p>Works inside Claude Code and runs every coding project, from small tools to full products. Built to research, build, and review on its own, at speed.</p>
+    </div>
     <p class="teamlabel reveal">Build Team <span>· tools and code</span></p>
     <div class="agents">
       <div class="agent reveal" style="--c1:#eaf0ff;--c2:#d7e3ff;--glow:rgba(21,85,214,0.26)"><div class="av"><img src="team/kate.jpg" alt="Kate, Prompt Specialist" loading="lazy" decoding="async"></div><div class="arow"><h4>Kate</h4><span class="atype spec">Specialist</span></div><div class="arole">Prompt Specialist</div><p class="aq">“Say it again, but better.”</p></div>
@@ -671,6 +684,11 @@
       <div class="agent reveal" style="--c1:#e6f4ec;--c2:#d1ebdb;--glow:rgba(16,138,96,0.24)"><div class="av"><img src="team/murray.jpg" alt="Murray, R&amp;D Lead" loading="lazy" decoding="async"></div><div class="arow"><h4>Murray</h4><span class="atype spec">Specialist</span></div><div class="arole">R&amp;D Lead</div><p class="aq">“What is the smallest test?”</p></div>
     </div>
 
+    <div class="teamgroup reveal">
+      <div class="gk">Muse</div>
+      <h3>Working with Tommy <span class="tool"><span class="d"></span>in Muse</span></h3>
+      <p>Works beside Tommy in Muse on the writing, teaching, design, growth, and video that carry his voice. These teams stay close to him, and nothing goes out until he signs off.</p>
+    </div>
     <p class="teamlabel reveal">Ministry Team <span>· Scripture and formation</span></p>
     <div class="agents">
       <div class="agent reveal" style="--c1:#fbf1d9;--c2:#f4e3bd;--glow:rgba(191,145,33,0.26)"><div class="av"><img src="team/wayne.jpg" alt="Wayne, Bible and Theology" loading="lazy" decoding="async"></div><div class="arow"><h4>Wayne</h4><span class="atype spec">Specialist</span></div><div class="arole">Bible &amp; Theology</div><p class="aq">“Rooted deeply in Scripture.”</p></div>
