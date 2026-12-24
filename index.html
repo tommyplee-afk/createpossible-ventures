@@ -309,6 +309,24 @@
   .agent .arole{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--accentd); margin:2px 0 7px; }
   .agent .aq{ font-size:13px; color:var(--muted); margin:0; line-height:1.4; }
 
+  /* Team lead card — a wider card for the person who leads a team */
+  .agentlead{ display:grid; grid-template-columns:172px 1fr; gap:24px; align-items:center;
+    background:linear-gradient(150deg, var(--c1,#eaf0ff), var(--c2,#d7e3ff)); border:1px solid rgba(23,27,32,0.08);
+    border-radius:14px; padding:18px; box-shadow:var(--sh-2); margin:0 0 24px; position:relative; overflow:hidden; }
+  .agentlead::before{ content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none;
+    background:linear-gradient(158deg, rgba(255,255,255,0.5), rgba(255,255,255,0) 44%); }
+  .agentlead .av{ width:172px; height:172px; border-radius:10px; overflow:hidden; background:#eceae4; position:relative; z-index:1;
+    box-shadow:0 10px 22px -12px rgba(16,21,43,0.4); }
+  .agentlead .av img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .agentlead .lt{ position:relative; z-index:1; }
+  .agentlead .arow{ display:flex; align-items:center; gap:12px; margin:0 0 3px; }
+  .agentlead h4{ font-size:23px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .agentlead .arole{ font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--accentd); margin:3px 0 9px; }
+  .agentlead p{ font-size:15px; color:var(--muted); margin:0; line-height:1.5; max-width:64ch; }
+
+  /* Three-across variant for teams that are not five */
+  .agents.g3{ grid-template-columns:repeat(3,1fr); }
+
   /* Final CTA — blue band */
   .finalcta{ background:var(--accent); color:#fff; padding:78px 0; }
   .finalcta .inner{ text-align:center; }
@@ -384,7 +402,10 @@
     .brand .wordmark{ display:none; }
     .steps{ grid-template-columns:1fr; }
     .agents{ grid-template-columns:repeat(2,1fr); gap:16px; }
+    .agents.g3{ grid-template-columns:repeat(2,1fr); }
     .agent{ padding:12px; }
+    .agentlead{ grid-template-columns:1fr; gap:14px; justify-items:start; }
+    .agentlead .av{ width:132px; height:132px; }
     .inv{ grid-template-columns:1fr; gap:14px; }
     .inv .ishot{ width:100%; height:150px; }
     .pod{ grid-template-columns:96px 1fr; }
@@ -458,7 +479,7 @@
 <section class="stats" aria-label="At a glance" style="padding:0;">
   <div class="wrap">
     <div class="stat reveal"><div class="num">4</div><div class="lab">Global regions</div></div>
-    <div class="stat reveal"><div class="num">15</div><div class="lab">AI specialists</div></div>
+    <div class="stat reveal"><div class="num">27</div><div class="lab">AI specialists</div></div>
     <div class="stat reveal"><div class="num">4</div><div class="lab">Portfolio investments</div></div>
     <div class="stat reveal"><div class="num">3</div><div class="lab">Continents</div></div>
   </div>
@@ -638,7 +659,7 @@
     </div>
 
     <p class="subeyebrow reveal" style="margin-top:8px;">AI-enabled execution</p>
-    <h2 class="subtitle reveal" style="margin-bottom:8px;">A team of seventeen AI specialists.</h2>
+    <h2 class="subtitle reveal" style="margin-bottom:8px;">A team of 27 AI specialists.</h2>
     <p class="reveal" style="color:var(--muted); font-size:16px; max-width:640px; margin:0 0 28px;">Built and led by Tommy Lee, these are AI subagents, not people. Specialists take one sharp job and start fresh every time. Directors lead an area and keep the context.</p>
 
     <p class="teamlabel reveal">Build Team <span>· tools and code</span></p>
@@ -672,6 +693,31 @@
     <div class="agents">
       <div class="agent reveal" style="--c1:#e4f1fb;--c2:#cde4f6;--glow:rgba(24,118,210,0.26)"><div class="av"><img src="team/scout.jpg" alt="Scout, SEO Growth Strategist" loading="lazy" decoding="async"></div><div class="arow"><h4>Scout</h4><span class="atype spec">Specialist</span></div><div class="arole">SEO Growth Strategist</div><p class="aq">“Explore boldly, test honestly, keep what works.”</p></div>
       <div class="agent reveal" style="--c1:#f6ecfb;--c2:#ead7f5;--glow:rgba(160,70,200,0.24)"><div class="av"><img src="team/nina-2.jpg" alt="Nina, Video Content Developer" loading="lazy" decoding="async"></div><div class="arow"><h4>Nina</h4><span class="atype spec">Specialist</span></div><div class="arole">Video Content Developer</div><p class="aq">“Win the first second.”</p></div>
+    </div>
+
+    <p class="teamlabel reveal">Tommy's Video &amp; Animation Team <span>· led by Nelson</span></p>
+    <div class="agentlead reveal" style="--c1:#e9eefb;--c2:#d4dcf3">
+      <div class="av"><img src="team/nelson.jpg" alt="Nelson, Director" loading="lazy" decoding="async"></div>
+      <div class="lt">
+        <div class="arow"><h4>Nelson</h4><span class="atype dir">Director</span></div>
+        <div class="arole">Video &amp; Animation</div>
+        <p>Leads the unit. Sets each scene's intention, approves every brief before production, and holds the final verdict on design, color, staging, and sound.</p>
+      </div>
+    </div>
+    <div class="agents g3">
+      <div class="agent reveal" style="--c1:#f4efe3;--c2:#e7dcc6;--glow:rgba(150,120,70,0.22)"><div class="av"><img src="team/mina.jpg" alt="Mina, Canon Research Lead" loading="lazy" decoding="async"></div><div class="arow"><h4>Mina</h4><span class="atype spec">Specialist</span></div><div class="arole">Canon Research Lead</div><p class="aq">Builds the research dossier before any scene is briefed. No dossier, no brief.</p></div>
+      <div class="agent reveal" style="--c1:#f1ebfc;--c2:#e3d6f7;--glow:rgba(124,58,237,0.22)"><div class="av"><img src="team/theo.jpg" alt="Theo, Design and Model Sheet Keeper" loading="lazy" decoding="async"></div><div class="arow"><h4>Theo</h4><span class="atype spec">Specialist</span></div><div class="arole">Design &amp; Model Sheets</div><p class="aq">Owns the locked reference library and checks every keyframe against the sheets before it is animated.</p></div>
+      <div class="agent reveal" style="--c1:#e6f3ee;--c2:#d2e9e0;--glow:rgba(20,140,120,0.22)"><div class="av"><img src="team/june.jpg" alt="June, Storyboard and Shot Director" loading="lazy" decoding="async"></div><div class="arow"><h4>June</h4><span class="atype spec">Specialist</span></div><div class="arole">Storyboard &amp; Shot Director</div><p class="aq">Turns the brief into a beat sheet and shot list, and designs the turn at the heart of every scene.</p></div>
+      <div class="agent reveal" style="--c1:#fdeede;--c2:#f8ddc4;--glow:rgba(214,120,38,0.22)"><div class="av"><img src="team/marco.jpg" alt="Marco, Voice and Sound Director" loading="lazy" decoding="async"></div><div class="arow"><h4>Marco</h4><span class="atype spec">Specialist</span></div><div class="arole">Voice &amp; Sound Director</div><p class="aq">Casts and locks one voice per character, then briefs the score and the signature sounds.</p></div>
+      <div class="agent reveal" style="--c1:#eef1f7;--c2:#dde3ef;--glow:rgba(70,90,150,0.22)"><div class="av"><img src="team/ada.jpg" alt="Ada, Editor and Continuity Auditor" loading="lazy" decoding="async"></div><div class="arow"><h4>Ada</h4><span class="atype spec">Specialist</span></div><div class="arole">Editor &amp; Continuity Auditor</div><p class="aq">Assembles the cut and runs the final audit frame by frame. Only finished, audited work ships.</p></div>
+      <div class="agent reveal" style="--c1:#fcebf1;--c2:#f6d6e2;--glow:rgba(200,60,120,0.20)"><div class="av"><img src="team/yasmin.jpg" alt="Yasmin, Audience and Distribution Lead" loading="lazy" decoding="async"></div><div class="arow"><h4>Yasmin</h4><span class="atype spec">Specialist</span></div><div class="arole">Audience &amp; Distribution Lead</div><p class="aq">Owns posting rhythm, the release in both formats, titles and captions, and the trending matchup watch.</p></div>
+    </div>
+
+    <p class="teamlabel reveal">Tommy's Writing Team <span>· led by Sam</span></p>
+    <div class="agents g3">
+      <div class="agent reveal" style="--c1:#e8f1e8;--c2:#d4e6d2;--glow:rgba(40,120,70,0.20)"><div class="av"><img src="team/priya.jpg" alt="Priya, Research Lead" loading="lazy" decoding="async"></div><div class="arow"><h4>Priya</h4><span class="atype spec">Specialist</span></div><div class="arole">Research Lead</div><p class="aq">Builds the source pack before a word is drafted, every claim traced to where it came from. No source, no sentence.</p></div>
+      <div class="agent reveal" style="--c1:#eceef3;--c2:#dbdfe9;--glow:rgba(40,60,110,0.22)"><div class="av"><img src="team/marcus.jpg" alt="Marcus, Second Reader" loading="lazy" decoding="async"></div><div class="arow"><h4>Marcus</h4><span class="atype spec">Specialist</span></div><div class="arole">Second Reader</div><p class="aq">Reads every draft with fresh eyes for the AI sound and any line that is not Tommy's voice. Flags, never rewrites.</p></div>
+      <div class="agent reveal" style="--c1:#f6ece3;--c2:#ecdac9;--glow:rgba(170,100,60,0.20)"><div class="av"><img src="team/sofia.jpg" alt="Sofia, Archivist" loading="lazy" decoding="async"></div><div class="arow"><h4>Sofia</h4><span class="atype spec">Specialist</span></div><div class="arole">Archivist</div><p class="aq">Keeps Tommy's words, edits, and voice studies filed verbatim, so every draft starts from how he actually talks.</p></div>
     </div>
   </div>
 </section>
